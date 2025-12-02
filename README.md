@@ -1,27 +1,28 @@
 trading-elt-pipeline/
 │
-├── data/                       # Source CSV files
-│   └── simulated_trades.csv
+├── data/                       
+│   └── simulated_trades.csv        # Source data
 │
-├── db/                         # Local PostgreSQL database files (if used)
+├── db/                             # (Optional) Database files or notes
 │
 ├── src/
 │   ├── extract/
-│   │   └── extract_from_csv.py
+│   │   └── extract_from_csv.py     # Extract stage
 │   │
 │   ├── load/
-│   │   ├── create_tables.sql      # Creates raw & clean tables if missing
-│   │   ├── db_utils.py            # Database connection & helpers
-│   │   └── load_raw.py            # Loads extracted data into raw_trades
+│   │   ├── create_tables.sql        # Table creation
+│   │   ├── db_utils.py               # Database helpers
+│   │   └── load_raw.py               # Loads raw data
 │   │
 │   ├── transform/
-│   │   ├── transform_clean.sql    # SQL transformations for clean_trades
-│   │   └── build_clean_table.py   # Applies SQL transform
+│   │   ├── transform_clean.sql       # SQL transformations for clean table
+│   │   └── build_clean_table.py      # Executes transform SQL
 │   │
-│   └── visualize/
-│       └── equity_curve.py        # Builds PnL / equity curve chart
+│   └── visualise/
+│       └── equity_curve.py           # Creates equity curve plot
 │
-├── run_pipeline.sh                # Runs the full ETL pipeline
-├── test.py
-├── .env                           # (ignored) DB connection settings
-└── .gitignore
+├── run_pipeline.sh                    # Main ETL pipeline runner
+├── .env                               # Environment variables (ignored)
+├── .gitignore
+└── README.md
+
